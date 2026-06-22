@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meal Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Weekly kitchen command center</p>
+        <h1>Meal Planner</h1>
+        <p>Plan meals, scale recipes for your household, and shop by store with a focused checklist.</p>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="card planner-card" aria-labelledby="planner-title">
+        <h2 id="planner-title">Build your week</h2>
+        <form id="planner-form" class="planner-grid">
+          <label>Breakfasts <input type="number" min="0" max="7" value="3" name="breakfast" /></label>
+          <label>Lunches <input type="number" min="0" max="7" value="4" name="lunch" /></label>
+          <label>Dinners <input type="number" min="0" max="7" value="5" name="dinner" /></label>
+          <label>Snacks <input type="number" min="0" max="14" value="4" name="snack" /></label>
+          <label>Adults <input type="number" min="1" max="12" value="2" name="adults" /></label>
+          <label>Children <input type="number" min="0" max="12" value="1" name="children" /></label>
+          <button type="submit">Generate plan</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="recipes-title">
+        <div class="section-heading">
+          <h2 id="recipes-title">Cooking view</h2>
+          <span id="serving-summary" class="pill"></span>
+        </div>
+        <div id="recipe-results" class="recipe-grid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="shopping-title">
+        <div class="section-heading">
+          <h2 id="shopping-title">Shopping mode</h2>
+          <select id="store-filter" aria-label="Filter shopping list by store">
+            <option value="all">All stores</option>
+          </select>
+        </div>
+        <form id="extra-form" class="extra-form">
+          <input name="name" placeholder="Add extra item" required />
+          <input name="quantity" placeholder="Qty" required />
+          <select name="category">
+            <option>produce</option><option>protein</option><option>dairy</option><option>bakery</option><option>pantry</option><option>frozen</option>
+          </select>
+          <label class="inline"><input type="checkbox" name="permanent" /> Permanent</label>
+          <button type="submit">Add</button>
+        </form>
+        <ul id="shopping-list" class="shopping-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="upload-title">
+        <h2 id="upload-title">Upload a recipe</h2>
+        <form id="recipe-upload" class="upload-grid">
+          <input name="name" placeholder="Recipe name" required />
+          <select name="mealType"><option>breakfast</option><option>lunch</option><option>dinner</option><option>snack</option></select>
+          <input name="time" placeholder="Cook time, e.g. 30 min" required />
+          <textarea name="ingredients" placeholder="One ingredient per line: quantity|unit|name|category" required></textarea>
+          <textarea name="steps" placeholder="One step per line" required></textarea>
+          <button type="submit">Save recipe</button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
